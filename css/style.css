@@ -1,0 +1,145 @@
+/*- Family: [Outfit](https://fonts.google.com/specimen/Outfit)
+- Weights: 300, 400, 600
+- Font size (paragraph): 18px
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+:root {
+  --Blue500: hsl(215, 51%, 70%);
+  --Cyan400: hsl(178, 100%, 50%);
+  --Blue950_main_BG: hsl(217, 54%, 11%);
+  --Blue900_card_BG: hsl(216, 50%, 16%);
+  --Blue800_line: hsl(215, 32%, 27%);
+  --White: hsl(0, 0%, 100%);
+  --fS: 1.125rem
+}
+
+* {
+  font-family: "Outfit", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--Blue950_main_BG);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-size: var(--fS);
+
+}
+
+.card {
+  background-color: var(--Blue900_card_BG);
+  max-width: 21.875rem;
+  /*350px*/
+  padding: 1.5rem;
+  border-radius: 0.9375rem;
+  /*15px*/
+  box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.5);
+}
+
+.card_header {
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card_header--img {
+  display: block;
+  width: 100%;
+}
+
+.card_header--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: hsla(178, 100%, 50%, 0.5);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.3 ease;
+}
+
+.card_header:hover .card_header--overlay {
+  opacity: 1;
+}
+
+.card_body--titulo {
+  color: var(--White);
+  font-size: 1.375rem;
+  margin: 1.5rem 0 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.card_body--titulo:hover {
+  color: var(--Cyan400);
+}
+
+.card_body--parrafo {
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: var(--White);
+}
+
+.card_body--items {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.item--etherum {
+  color: var(--Cyan400);
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.item--clock {
+  color: var(--Blue500);
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.card_divisor {
+  border: 0;
+  border-top: 1px solid var(--Blue800_line);
+  margin-bottom: 1rem;
+}
+
+.card_footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+.avatar {
+  width: 2.0625rem;
+  border: 1px solid var(--White);
+  border-radius: 50%;
+}
+
+.card_footer--texto {
+  color: var(--Blue500);
+}
+
+.card_footer--texto a {
+  color: var(--White);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card_footer--texto a:hover {
+  color: var(--Cyan400);
+}
